@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>.NET Interview Prep Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: rgba(99,179,237,0.15);
+    --accent: #63b3ed;
+    --accent2: #68d391;
+    --accent3: #f6ad55;
+    --accent4: #fc8181;
+    --accent5: #b794f4;
+    --text: #e2e8f0;
+    --muted: #718096;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 60px 32px 40px;
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100px; right: -100px;
+    height: 300px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(99,179,237,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(99,179,237,0.35);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+  }
+  h1 span { color: var(--accent); }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 32px;
+  }
+
+  /* TOPIC NAV */
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 40px;
+    padding: 0 32px;
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .nav-btn {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(99,179,237,0.08);
+  }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 48px;
+    display: none;
+  }
+  .section.active { display: block; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .section-count {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: auto;
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .q-card:hover { border-color: rgba(99,179,237,0.35); }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .q-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    padding-top: 2px;
+    flex-shrink: 0;
+    min-width: 28px;
+  }
+  .q-text {
+    font-size: 15px;
+    font-weight: 600;
+    flex: 1;
+    line-height: 1.4;
+  }
+  .q-level {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+  }
+  .level-basic { background: rgba(104,211,145,0.15); color: var(--accent2); }
+  .level-mid { background: rgba(246,173,85,0.15); color: var(--accent3); }
+  .level-hard { background: rgba(252,129,129,0.15); color: var(--accent4); }
+
+  .q-chevron {
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: transform 0.25s;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  .q-card.open .q-chevron { transform: rotate(180deg); }
+
+  .q-answer {
+    display: none;
+    padding: 0 20px 20px 60px;
+    border-top: 1px solid var(--border);
+  }
+  .q-card.open .q-answer { display: block; }
+  .q-answer-inner { padding-top: 16px; }
+
+  .answer-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .answer-text {
+    font-size: 14px;
+    color: #cbd5e0;
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+  .answer-text strong { color: var(--text); font-weight: 600; }
+
+  .code-block {
+    background: #0d1117;
+    border: 1px solid rgba(99,179,237,0.2);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #a8dadc;
+    overflow-x: auto;
+    margin: 12px 0;
+    white-space: pre;
+  }
+  .code-block .kw { color: #c792ea; }
+  .code-block .str { color: #c3e88d; }
+  .code-block .cm { color: #546e7a; }
+  .code-block .type { color: #82aaff; }
+  .code-block .method { color: #82aaff; }
+  .code-block .num { color: var(--accent3); }
+
+  .tip-box {
+    background: rgba(104,211,145,0.07);
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #9ae6b4;
+    margin-top: 12px;
+  }
+  .tip-box strong { color: var(--accent2); }
+
+  .warn-box {
+    background: rgba(246,173,85,0.07);
+    border-left: 3px solid var(--accent3);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #fbd38d;
+    margin-top: 12px;
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    height: 3px;
+    background: var(--surface2);
+    border-radius: 2px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent5));
+    border-radius: 2px;
+    transition: width 0.3s;
+  }
+
+  /* ALL SECTION */
+  #section-all .q-card { animation: fadeUp 0.3s ease both; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 32px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .footer span { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .hero, .nav, .container { padding-left: 16px; padding-right: 16px; }
+    .q-answer { padding-left: 16px; }
+    h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">// .NET Interview Prep Kit by themindstationHQ · Sunaina Shakya</div>
+  <h1>Crack the <span>.NET</span><br>Interview</h1>
+  <p class="hero-sub">Real questions. Clear answers. Code examples. Everything you need — one click before the interview.</p>
+</div>
+
+<div class="nav" id="topicNav">
+  <button class="nav-btn active" onclick="showSection('all')">All Topics</button>
+  <button class="nav-btn" onclick="showSection('core')">🔥 Core Concepts</button>
+  <button class="nav-btn" onclick="showSection('aspnet')">⚙️ ASP.NET Core</button>
+  <button class="nav-btn" onclick="showSection('ef')">🗄️ EF Core</button>
+  <button class="nav-btn" onclick="showSection('sql')">🧠 SQL</button>
+  <button class="nav-btn" onclick="showSection('auth')">🔐 Auth</button>
+  <button class="nav-btn" onclick="showSection('coding')">🚀 Coding Qs</button>
+</div>
+
+<div class="container">
+
+<!-- ===== ALL ===== -->
+<div id="section-all" class="section active">
+
+  <!-- CORE CONCEPTS -->
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(99,179,237,0.12);">🔥</div>
+    <div class="section-title">Core Concepts</div>
+    <div class="section-count">4 questions</div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">01</span>
+      <span class="q-text">What is Dependency Injection and why do we use it?</span>
+      <span class="q-level level-basic">BASIC</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text">Dependency Injection (DI) is a design pattern where an object's dependencies are <strong>provided from outside</strong> rather than created inside the object. In .NET, the built-in IoC container manages this for you.</p>
+      <p class="answer-text"><strong>Why it matters:</strong> It reduces tight coupling (classes don't create their own dependencies), makes code testable (you can inject mocks), and follows the Dependency Inversion Principle.</p>
+      <div class="code-block"><span class="cm">// ❌ Tight coupling — hard to test</span>
+<span class="kw">public class</span> <span class="type">OrderService</span> {
+    <span class="kw">private</span> <span class="type">EmailService</span> _email = <span class="kw">new</span> <span class="type">EmailService</span>();
+}
+
+<span class="cm">// ✅ Dependency Injection — testable & flexible</span>
+<span class="kw">public class</span> <span class="type">OrderService</span> {
+    <span class="kw">private readonly</span> <span class="type">IEmailService</span> _email;
+    <span class="kw">public</span> OrderService(<span class="type">IEmailService</span> email) => _email = email;
+}
+
+<span class="cm">// Register in Program.cs</span>
+builder.Services.<span class="method">AddScoped</span>&lt;<span class="type">IEmailService</span>, <span class="type">EmailService</span>&gt;();</div>
+      <p class="answer-text"><strong>Service Lifetimes — must know:</strong><br>
+      • <strong>Transient</strong> — new instance every time requested<br>
+      • <strong>Scoped</strong> — one instance per HTTP request (most common for DbContext)<br>
+      • <strong>Singleton</strong> — one instance for the app's lifetime</p>
+      <div class="tip-box"><strong>Interview tip:</strong> Mention that injecting a Scoped service into a Singleton causes a "captive dependency" bug — this shows depth.</div>
+    </div></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">02</span>
+      <span class="q-text">How does the ASP.NET Core middleware pipeline work?</span>
+      <span class="q-level level-mid">MID</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text">Middleware are components that form a <strong>pipeline</strong> to handle HTTP requests and responses. Each middleware can run code before and after the next middleware — like a chain of responsibility.</p>
+      <p class="answer-text"><strong>Order matters.</strong> Middleware is executed in the order it's registered in <code style="font-family:var(--mono);font-size:13px;color:var(--accent)">Program.cs</code>. The request flows in, then the response flows back out in reverse.</p>
+      <div class="code-block"><span class="cm">// Request flows →→→ then response flows ←←←</span>
+app.<span class="method">UseExceptionHandler</span>();   <span class="cm">// 1st — catches all errors</span>
+app.<span class="method">UseHttpsRedirection</span>();  <span class="cm">// 2nd</span>
+app.<span class="method">UseAuthentication</span>();    <span class="cm">// 3rd — who are you?</span>
+app.<span class="method">UseAuthorization</span>();     <span class="cm">// 4th — are you allowed?</span>
+app.<span class="method">MapControllers</span>();       <span class="cm">// 5th — route to controller</span>
+
+<span class="cm">// Custom middleware example</span>
+app.<span class="method">Use</span>(<span class="kw">async</span> (context, next) => {
+    <span class="cm">// Before next middleware</span>
+    <span class="kw">await</span> next.<span class="method">Invoke</span>();
+    <span class="cm">// After next middleware (response phase)</span>
+});</div>
+      <div class="tip-box"><strong>Key insight to mention:</strong> If you call <code style="font-family:var(--mono)">app.Run()</code> instead of <code style="font-family:var(--mono)">app.Use()</code>, it short-circuits the pipeline (terminal middleware).</div>
+    </div></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">03</span>
+      <span class="q-text">What is the difference between IEnumerable and IQueryable?</span>
+      <span class="q-level level-mid">MID</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text"><strong>IEnumerable</strong> — executes queries <strong>in memory</strong> (client-side). Data is loaded first, then filtered.<br>
+      <strong>IQueryable</strong> — builds an <strong>expression tree</strong>, sends the query to the database (server-side). Only the matching rows are fetched.</p>
+      <div class="code-block"><span class="cm">// IQueryable — SQL: SELECT * FROM Users WHERE IsActive = 1</span>
+<span class="kw">var</span> users = _db.Users
+    .<span class="method">Where</span>(u => u.IsActive)  <span class="cm">// translated to SQL ✅</span>
+    .<span class="method">ToList</span>();
+
+<span class="cm">// IEnumerable — loads ALL users first, then filters in memory ❌</span>
+<span class="type">IEnumerable</span>&lt;<span class="type">User</span>&gt; allUsers = _db.Users.<span class="method">ToList</span>();
+<span class="kw">var</span> active = allUsers.<span class="method">Where</span>(u => u.IsActive);</div>
+      <div class="warn-box"><strong>Performance gotcha:</strong> Calling <code style="font-family:var(--mono)">.ToList()</code> too early converts IQueryable to IEnumerable, loading everything into memory. Always filter before materializing.</div>
+    </div></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">04</span>
+      <span class="q-text">Explain SOLID principles — especially SRP and DIP</span>
+      <span class="q-level level-mid">MID</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text"><strong>S — Single Responsibility:</strong> A class should have only one reason to change. Don't put database logic, business logic, and email sending in the same class.</p>
+      <p class="answer-text"><strong>O — Open/Closed:</strong> Open for extension, closed for modification. Use interfaces/inheritance to add behavior without changing existing code.</p>
+      <p class="answer-text"><strong>L — Liskov Substitution:</strong> Subtypes must be substitutable for their base types without breaking behavior.</p>
+      <p class="answer-text"><strong>I — Interface Segregation:</strong> Prefer small, focused interfaces over large ones. Don't force classes to implement methods they don't need.</p>
+      <p class="answer-text"><strong>D — Dependency Inversion:</strong> Depend on abstractions (interfaces), not concrete implementations. High-level modules should not depend on low-level modules.</p>
+      <div class="code-block"><span class="cm">// DIP example — depend on IRepository, not SqlRepository</span>
+<span class="kw">public interface</span> <span class="type">IUserRepository</span> {
+    <span class="type">User</span> <span class="method">GetById</span>(<span class="type">int</span> id);
+}
+<span class="kw">public class</span> <span class="type">UserService</span> {           <span class="cm">// high-level module</span>
+    <span class="kw">private readonly</span> <span class="type">IUserRepository</span> _repo;  <span class="cm">// abstraction ✅</span>
+    <span class="kw">public</span> UserService(<span class="type">IUserRepository</span> repo) => _repo = repo;
+}</div>
+      <div class="tip-box"><strong>Link it together:</strong> DI in ASP.NET Core is the practical implementation of the Dependency Inversion Principle — this connection impresses interviewers.</div>
+    </div></div>
+  </div>
+
+  <!-- ASP.NET CORE -->
+  <div class="section-header" style="margin-top:48px;">
+    <div class="section-icon" style="background:rgba(183,148,244,0.12);">⚙️</div>
+    <div class="section-title">ASP.NET Core</div>
+    <div class="section-count">4 questions</div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">05</span>
+      <span class="q-text">Controller-based API vs Minimal API — when to use which?</span>
+      <span class="q-level level-mid">MID</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text"><strong>Controllers</strong> are classes that inherit from <code style="font-family:var(--mono);color:var(--accent)">ControllerBase</code>. They support filters, model binding, action results, and are the standard for large apps.</p>
+      <p class="answer-text"><strong>Minimal APIs</strong> (introduced in .NET 6) define routes inline in <code style="font-family:var(--mono);color:var(--accent)">Program.cs</code>. Less boilerplate, great for microservices or small APIs.</p>
+      <div class="code-block"><span class="cm">// Minimal API</span>
+app.<span class="method">MapGet</span>(<span class="str">"/users/{id}"</span>, (<span class="type">int</span> id, <span class="type">IUserService</span> svc)
+    => svc.<span class="method">GetById</span>(id));
+
+<span class="cm">// Controller API</span>
+[<span class="type">ApiController</span>][<span class="type">Route</span>(<span class="str">"api/[controller]"</span>)]
+<span class="kw">public class</span> <span class="type">UsersController</span> : <span class="type">ControllerBase</span> {
+    [<span class="type">HttpGet</span>(<span class="str">"{id}"</span>)]
+    <span class="kw">public</span> <span class="type">IActionResult</span> <span class="method">Get</span>(<span class="type">int</span> id) => Ok(_svc.<span class="method">GetById</span>(id));
+}</div>
+      <div class="tip-box"><strong>Use controllers</strong> for larger apps needing filters, versioning, complex routing. <strong>Use Minimal APIs</strong> for focused microservices or simple CRUD endpoints.</div>
+    </div></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">06</span>
+      <span class="q-text">How does Model Binding and Validation work in ASP.NET Core?</span>
+      <span class="q-level level-basic">BASIC</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text"><strong>Model Binding</strong> automatically maps HTTP request data (route params, query strings, request body) to action method parameters or model classes.</p>
+      <p class="answer-text"><strong>Validation</strong> uses Data Annotations on the model. The <code style="font-family:var(--mono);color:var(--accent)">[ApiController]</code> attribute automatically returns a 400 Bad Request if <code style="font-family:var(--mono);color:var(--accent)">ModelState</code> is invalid.</p>
+      <div class="code-block"><span class="kw">public class</span> <span class="type">CreateUserDto</span> {
+    [<span class="type">Required</span>]
+    [<span class="type">StringLength</span>(<span class="num">100</span>, MinimumLength = <span class="num">2</span>)]
+    <span class="kw">public string</span> Name { <span class="kw">get</span>; <span class="kw">set</span>; }
+
+    [<span class="type">Required</span>][<span class="type">EmailAddress</span>]
+    <span class="kw">public string</span> Email { <span class="kw">get</span>; <span class="kw">set</span>; }
+}
+
+[<span class="type">HttpPost</span>]
+<span class="kw">public</span> <span class="type">IActionResult</span> <span class="method">Create</span>([<span class="type">FromBody</span>] <span class="type">CreateUserDto</span> dto) {
+    <span class="cm">// ModelState auto-validated by [ApiController]</span>
+    <span class="kw">return</span> <span class="method">Ok</span>(_svc.<span class="method">Create</span>(dto));
+}</div>
+      <div class="tip-box"><strong>Binding sources:</strong> <code style="font-family:var(--mono)">[FromBody]</code>, <code style="font-family:var(--mono)">[FromRoute]</code>, <code style="font-family:var(--mono)">[FromQuery]</code>, <code style="font-family:var(--mono)">[FromHeader]</code>, <code style="font-family:var(--mono)">[FromForm]</code></div>
+    </div></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">07</span>
+      <span class="q-text">What are Action Filters and when do you use them?</span>
+      <span class="q-level level-mid">MID</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text">Filters run code at specific stages in the action execution pipeline — before or after model binding, before or after the action runs, and after the result is sent. They're great for cross-cutting concerns like logging, validation, or authorization.</p>
+      <div class="code-block"><span class="cm">// Custom Action Filter example</span>
+<span class="kw">public class</span> <span class="type">LoggingFilter</span> : <span class="type">IActionFilter</span> {
+    <span class="kw">public void</span> <span class="method">OnActionExecuting</span>(<span class="type">ActionExecutingContext</span> ctx) {
+        <span class="cm">// Runs BEFORE the action</span>
+        Console.<span class="method">WriteLine</span>(<span class="str">$"Calling {ctx.ActionDescriptor.DisplayName}"</span>);
+    }
+    <span class="kw">public void</span> <span class="method">OnActionExecuted</span>(<span class="type">ActionExecutedContext</span> ctx) {
+        <span class="cm">// Runs AFTER the action</span>
+    }
+}</div>
+      <p class="answer-text"><strong>Filter types:</strong> Authorization → Resource → Action → Exception → Result (in execution order).</p>
+      <div class="tip-box"><strong>Common use cases:</strong> logging, performance tracking, custom validation, adding response headers globally.</div>
+    </div></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">08</span>
+      <span class="q-text">Explain attribute routing vs conventional routing</span>
+      <span class="q-level level-basic">BASIC</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text"><strong>Conventional routing</strong> defines a pattern in <code style="font-family:var(--mono);color:var(--accent)">Program.cs</code> — e.g. <code style="font-family:var(--mono);color:var(--accent)">{controller}/{action}/{id?}</code>. Used in MVC apps with views.</p>
+      <p class="answer-text"><strong>Attribute routing</strong> places route templates directly on controllers/actions using <code style="font-family:var(--mono);color:var(--accent)">[Route]</code>, <code style="font-family:var(--mono);color:var(--accent)">[HttpGet]</code>, etc. Preferred for Web APIs — more explicit and visible.</p>
+      <div class="code-block"><span class="cm">// Attribute routing (preferred for APIs)</span>
+[<span class="type">Route</span>(<span class="str">"api/products"</span>)]
+<span class="kw">public class</span> <span class="type">ProductsController</span> : <span class="type">ControllerBase</span> {
+    [<span class="type">HttpGet</span>]                <span class="cm">// GET /api/products</span>
+    [<span class="type">HttpGet</span>(<span class="str">"{id:int}"</span>)]   <span class="cm">// GET /api/products/5</span>
+    [<span class="type">HttpPost</span>]               <span class="cm">// POST /api/products</span>
+}</div>
+    </div></div>
+  </div>
+
+  <!-- EF CORE -->
+  <div class="section-header" style="margin-top:48px;">
+    <div class="section-icon" style="background:rgba(104,211,145,0.12);">🗄️</div>
+    <div class="section-title">Entity Framework Core</div>
+    <div class="section-count">4 questions</div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">09</span>
+      <span class="q-text">What is DbContext and what's its role?</span>
+      <span class="q-level level-basic">BASIC</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text"><code style="font-family:var(--mono);color:var(--accent)">DbContext</code> is the primary class in EF Core — it's the bridge between your C# code and the database. It manages database connections, tracks entity changes, and translates LINQ queries to SQL.</p>
+      <div class="code-block"><span class="kw">public class</span> <span class="type">AppDbContext</span> : <span class="type">DbContext</span> {
+    <span class="kw">public</span> AppDbContext(<span class="type">DbContextOptions</span>&lt;<span class="type">AppDbContext</span>&gt; options)
+        : <span class="kw">base</span>(options) { }
+
+    <span class="kw">public</span> <span class="type">DbSet</span>&lt;<span class="type">User</span>&gt; Users { <span class="kw">get</span>; <span class="kw">set</span>; }
+    <span class="kw">public</span> <span class="type">DbSet</span>&lt;<span class="type">Order</span>&gt; Orders { <span class="kw">get</span>; <span class="kw">set</span>; }
+
+    <span class="kw">protected override void</span> <span class="method">OnModelCreating</span>(<span class="type">ModelBuilder</span> mb) {
+        mb.<span class="method">Entity</span>&lt;<span class="type">User</span>&gt;().<span class="method">HasIndex</span>(u => u.Email).<span class="method">IsUnique</span>();
+    }
+}</div>
+      <p class="answer-text"><strong>Always register as Scoped</strong> in DI — one DbContext per request prevents concurrency issues.</p>
+    </div></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">10</span>
+      <span class="q-text">Tracking vs No-Tracking queries — what's the difference?</span>
+      <span class="q-level level-mid">MID</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text"><strong>Tracking (default):</strong> EF Core watches entities for changes. When you call <code style="font-family:var(--mono);color:var(--accent)">SaveChanges()</code>, it generates UPDATE statements for anything that changed. This has memory and performance overhead.</p>
+      <p class="answer-text"><strong>No-Tracking:</strong> EF Core doesn't track the entities — faster reads, less memory. Use when you only need to read data and won't update it.</p>
+      <div class="code-block"><span class="cm">// Tracking — use when you'll update the entity</span>
+<span class="kw">var</span> user = _db.Users.<span class="method">First</span>(u => u.Id == id);
+user.Name = <span class="str">"New Name"</span>;
+<span class="kw">await</span> _db.<span class="method">SaveChangesAsync</span>();  <span class="cm">// generates UPDATE SQL ✅</span>
+
+<span class="cm">// No-Tracking — use for read-only queries (faster)</span>
+<span class="kw">var</span> users = _db.Users
+    .<span class="method">AsNoTracking</span>()
+    .<span class="method">Where</span>(u => u.IsActive)
+    .<span class="method">ToList</span>();</div>
+      <div class="tip-box"><strong>Rule of thumb:</strong> GET endpoints → <code style="font-family:var(--mono)">AsNoTracking()</code>. PUT/PATCH endpoints → tracking (default).</div>
+    </div></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">11</span>
+      <span class="q-text">Lazy Loading vs Eager Loading — pros, cons, gotchas</span>
+      <span class="q-level level-hard">HARD</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text"><strong>Eager Loading:</strong> Related data is loaded in the same query using <code style="font-family:var(--mono);color:var(--accent)">.Include()</code>. One query, all data upfront. Best when you know you'll need the related data.</p>
+      <p class="answer-text"><strong>Lazy Loading:</strong> Related data is loaded on demand — when you access the navigation property. Requires proxies. Can cause the N+1 problem.</p>
+      <div class="code-block"><span class="cm">// Eager Loading</span>
+<span class="kw">var</span> orders = _db.Orders
+    .<span class="method">Include</span>(o => o.Customer)
+    .<span class="method">Include</span>(o => o.Items).<span class="method">ThenInclude</span>(i => i.Product)
+    .<span class="method">ToList</span>();
+
+<span class="cm">// N+1 Problem (common lazy loading bug)</span>
+<span class="cm">// 1 query to get orders + N queries for each customer 💀</span>
+<span class="kw">foreach</span> (<span class="kw">var</span> order <span class="kw">in</span> _db.Orders.<span class="method">ToList</span>())
+    Console.<span class="method">WriteLine</span>(order.Customer.Name); <span class="cm">// triggers a query each time</span></div>
+      <div class="warn-box"><strong>N+1 warning:</strong> If you loop over a list and access a navigation property inside the loop without eager loading, you're making 1+N database calls. This is a very common interview gotcha.</div>
+    </div></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">12</span>
+      <span class="q-text">Write a LINQ query — filter, sort, group, project</span>
+      <span class="q-level level-mid">MID</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text">LINQ (Language Integrated Query) lets you query collections and databases using C# syntax. Know both <strong>method syntax</strong> and <strong>query syntax</strong>.</p>
+      <div class="code-block"><span class="cm">// Method syntax (more common in practice)</span>
+<span class="kw">var</span> result = _db.Orders
+    .<span class="method">Where</span>(o => o.Total > <span class="num">100</span> && o.Status == <span class="str">"Active"</span>)
+    .<span class="method">OrderByDescending</span>(o => o.CreatedAt)
+    .<span class="method">GroupBy</span>(o => o.CustomerId)
+    .<span class="method">Select</span>(g => <span class="kw">new</span> {
+        CustomerId = g.Key,
+        OrderCount = g.<span class="method">Count</span>(),
+        TotalSpend = g.<span class="method">Sum</span>(o => o.Total)
+    })
+    .<span class="method">ToList</span>();
+
+<span class="cm">// Query syntax (closer to SQL)</span>
+<span class="kw">var</span> active = <span class="kw">from</span> o <span class="kw">in</span> _db.Orders
+             <span class="kw">where</span> o.Total > <span class="num">100</span>
+             <span class="kw">orderby</span> o.CreatedAt <span class="kw">descending</span>
+             <span class="kw">select</span> o;</div>
+    </div></div>
+  </div>
+
+  <!-- SQL -->
+  <div class="section-header" style="margin-top:48px;">
+    <div class="section-icon" style="background:rgba(246,173,85,0.12);">🧠</div>
+    <div class="section-title">Database / SQL</div>
+    <div class="section-count">4 questions</div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">13</span>
+      <span class="q-text">INNER JOIN vs LEFT JOIN — explain with an example</span>
+      <span class="q-level level-basic">BASIC</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text"><strong>INNER JOIN</strong> returns only rows where there's a match in BOTH tables. <strong>LEFT JOIN</strong> returns all rows from the left table, plus matching rows from the right (NULLs where no match).</p>
+      <div class="code-block"><span class="cm">-- INNER JOIN: only orders that HAVE a customer</span>
+<span class="kw">SELECT</span> o.Id, c.Name
+<span class="kw">FROM</span> Orders o
+<span class="kw">INNER JOIN</span> Customers c <span class="kw">ON</span> o.CustomerId = c.Id;
+
+<span class="cm">-- LEFT JOIN: ALL orders, even ones with no customer</span>
+<span class="kw">SELECT</span> o.Id, c.Name  <span class="cm">-- c.Name is NULL for unmatched rows</span>
+<span class="kw">FROM</span> Orders o
+<span class="kw">LEFT JOIN</span> Customers c <span class="kw">ON</span> o.CustomerId = c.Id;</div>
+      <div class="tip-box"><strong>Tip:</strong> Use LEFT JOIN when you want to find rows with no match — e.g., "customers with no orders": add <code style="font-family:var(--mono)">WHERE o.Id IS NULL</code> after a LEFT JOIN.</div>
+    </div></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">14</span>
+      <span class="q-text">How do indexes improve query performance?</span>
+      <span class="q-level level-mid">MID</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text">An index is a data structure (usually a B-tree) that SQL Server maintains to enable fast lookups. Without an index, SQL does a <strong>full table scan</strong> — checking every row. With an index, it navigates directly to matching rows.</p>
+      <p class="answer-text"><strong>Trade-off:</strong> Indexes speed up reads but slow down writes (INSERT/UPDATE/DELETE must update the index too). Don't over-index.</p>
+      <div class="code-block"><span class="cm">-- Create an index on a frequently-searched column</span>
+<span class="kw">CREATE INDEX</span> IX_Users_Email <span class="kw">ON</span> Users(Email);
+
+<span class="cm">-- Now this query uses the index instead of scanning all rows</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> Users <span class="kw">WHERE</span> Email = <span class="str">'test@example.com'</span>;</div>
+      <div class="tip-box"><strong>EF Core:</strong> You can configure indexes with <code style="font-family:var(--mono)">HasIndex(u => u.Email)</code> in <code style="font-family:var(--mono)">OnModelCreating</code>.</div>
+    </div></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">15</span>
+      <span class="q-text">What is normalization? Explain 1NF, 2NF, 3NF briefly</span>
+      <span class="q-level level-mid">MID</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text">Normalization is the process of organizing a database to reduce data redundancy and improve data integrity by splitting data into related tables.</p>
+      <p class="answer-text"><strong>1NF:</strong> Each column contains atomic (single) values. No repeating groups. Every row is unique.<br>
+      <strong>2NF:</strong> 1NF + no partial dependencies — every non-key column depends on the whole primary key (applies to composite keys).<br>
+      <strong>3NF:</strong> 2NF + no transitive dependencies — non-key columns depend only on the primary key, not on other non-key columns.</p>
+      <div class="tip-box"><strong>Practical answer:</strong> "In practice, I aim for 3NF for transactional databases. For reporting/analytics, I sometimes denormalize intentionally for read performance."</div>
+    </div></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">16</span>
+      <span class="q-text">What are Stored Procedures and when would you use them?</span>
+      <span class="q-level level-basic">BASIC</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text">A Stored Procedure is a pre-compiled SQL block saved in the database that can be called by name. It can accept parameters and return results.</p>
+      <p class="answer-text"><strong>Use when:</strong> complex multi-step SQL logic, DBA-managed logic, performance-critical operations (execution plan is cached), or security (grant EXEC without table access).</p>
+      <div class="code-block"><span class="cm">-- Define it once in the database</span>
+<span class="kw">CREATE PROCEDURE</span> GetActiveOrders @CustomerId <span class="type">INT</span>
+<span class="kw">AS BEGIN</span>
+    <span class="kw">SELECT</span> * <span class="kw">FROM</span> Orders
+    <span class="kw">WHERE</span> CustomerId = @CustomerId <span class="kw">AND</span> Status = <span class="str">'Active'</span>
+<span class="kw">END</span>
+
+<span class="cm">-- Call it from EF Core</span>
+<span class="kw">var</span> orders = _db.Orders
+    .<span class="method">FromSqlRaw</span>(<span class="str">"EXEC GetActiveOrders @p0"</span>, customerId)
+    .<span class="method">ToList</span>();</div>
+    </div></div>
+  </div>
+
+  <!-- AUTH -->
+  <div class="section-header" style="margin-top:48px;">
+    <div class="section-icon" style="background:rgba(252,129,129,0.12);">🔐</div>
+    <div class="section-title">Authentication</div>
+    <div class="section-count">3 questions</div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">17</span>
+      <span class="q-text">Explain the JWT authentication flow end-to-end</span>
+      <span class="q-level level-mid">MID</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text"><strong>Step 1 — Login:</strong> Client sends credentials. Server validates and generates a JWT token (signed with a secret key).<br>
+      <strong>Step 2 — Token storage:</strong> Client stores the token (usually localStorage or a cookie).<br>
+      <strong>Step 3 — Authorized request:</strong> Client sends token in the <code style="font-family:var(--mono);color:var(--accent)">Authorization: Bearer {token}</code> header.<br>
+      <strong>Step 4 — Validation:</strong> Server verifies the token's signature and expiry. If valid, the request proceeds.</p>
+      <div class="code-block"><span class="cm">// JWT token structure: header.payload.signature</span>
+<span class="cm">// Payload contains "claims" like UserId, Role, Expiry</span>
+
+<span class="cm">// Generate token</span>
+<span class="kw">var</span> token = <span class="kw">new</span> <span class="type">JwtSecurityToken</span>(
+    issuer: <span class="str">"yourapp.com"</span>,
+    claims: [<span class="kw">new</span> <span class="type">Claim</span>(<span class="str">"userId"</span>, user.Id.ToString()),
+             <span class="kw">new</span> <span class="type">Claim</span>(<span class="type">ClaimTypes</span>.Role, <span class="str">"Admin"</span>)],
+    expires: DateTime.UtcNow.<span class="method">AddHours</span>(<span class="num">1</span>),
+    signingCredentials: credentials
+);
+
+<span class="cm">// Protect an endpoint</span>
+[<span class="type">Authorize</span>]                        <span class="cm">// any authenticated user</span>
+[<span class="type">Authorize</span>(Roles = <span class="str">"Admin"</span>)]     <span class="cm">// only Admin role</span></div>
+      <div class="tip-box"><strong>Mention:</strong> JWT is stateless — the server doesn't store session data. Good for scalability. The downside: you can't invalidate a token until it expires (use short expiry + refresh tokens to mitigate).</div>
+    </div></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">18</span>
+      <span class="q-text">Authentication vs Authorization — what's the difference?</span>
+      <span class="q-level level-basic">BASIC</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text"><strong>Authentication</strong> = <em>Who are you?</em> Verifying the identity of the user (login, JWT validation).<br>
+      <strong>Authorization</strong> = <em>What are you allowed to do?</em> Checking permissions after identity is confirmed.</p>
+      <p class="answer-text">In ASP.NET Core, <code style="font-family:var(--mono);color:var(--accent)">UseAuthentication()</code> must come BEFORE <code style="font-family:var(--mono);color:var(--accent)">UseAuthorization()</code> in the middleware pipeline — you need to know who the user is before checking what they can do.</p>
+      <div class="tip-box"><strong>One-liner:</strong> "Authentication is your passport; Authorization is your visa." Easy to remember and lands well in interviews.</div>
+    </div></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">19</span>
+      <span class="q-text">How do you add JWT auth to an ASP.NET Core API?</span>
+      <span class="q-level level-hard">HARD</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <div class="code-block"><span class="cm">// Program.cs setup</span>
+builder.Services.<span class="method">AddAuthentication</span>(<span class="type">JwtBearerDefaults</span>.AuthenticationScheme)
+    .<span class="method">AddJwtBearer</span>(opts => {
+        opts.TokenValidationParameters = <span class="kw">new</span> <span class="type">TokenValidationParameters</span> {
+            ValidateIssuer = <span class="kw">true</span>,
+            ValidateAudience = <span class="kw">true</span>,
+            ValidateLifetime = <span class="kw">true</span>,
+            ValidateIssuerSigningKey = <span class="kw">true</span>,
+            ValidIssuer = config[<span class="str">"Jwt:Issuer"</span>],
+            IssuerSigningKey = <span class="kw">new</span> <span class="type">SymmetricSecurityKey</span>(
+                Encoding.UTF8.<span class="method">GetBytes</span>(config[<span class="str">"Jwt:Key"</span>]))
+        };
+    });
+
+app.<span class="method">UseAuthentication</span>();  <span class="cm">// must be before UseAuthorization</span>
+app.<span class="method">UseAuthorization</span>();</div>
+    </div></div>
+  </div>
+
+  <!-- CODING -->
+  <div class="section-header" style="margin-top:48px;">
+    <div class="section-icon" style="background:rgba(246,173,85,0.12);">🚀</div>
+    <div class="section-title">Coding Questions</div>
+    <div class="section-count">3 questions</div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">20</span>
+      <span class="q-text">Build a simple CRUD API — walk me through it</span>
+      <span class="q-level level-mid">MID</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text">Walk through each layer: Model → DbContext → Controller → Endpoints. Keep it clean and use proper HTTP verbs.</p>
+      <div class="code-block"><span class="kw">public class</span> <span class="type">Product</span> {
+    <span class="kw">public int</span> Id { <span class="kw">get</span>; <span class="kw">set</span>; }
+    [<span class="type">Required</span>] <span class="kw">public string</span> Name { <span class="kw">get</span>; <span class="kw">set</span>; }
+    <span class="kw">public decimal</span> Price { <span class="kw">get</span>; <span class="kw">set</span>; }
+}
+
+[<span class="type">ApiController</span>][<span class="type">Route</span>(<span class="str">"api/[controller]"</span>)]
+<span class="kw">public class</span> <span class="type">ProductsController</span> : <span class="type">ControllerBase</span> {
+    <span class="kw">private readonly</span> <span class="type">AppDbContext</span> _db;
+    <span class="kw">public</span> ProductsController(<span class="type">AppDbContext</span> db) => _db = db;
+
+    [<span class="type">HttpGet</span>]
+    <span class="kw">public async</span> <span class="type">Task</span>&lt;<span class="type">IActionResult</span>&gt; <span class="method">GetAll</span>()
+        => Ok(<span class="kw">await</span> _db.Products.<span class="method">AsNoTracking</span>().<span class="method">ToListAsync</span>());
+
+    [<span class="type">HttpGet</span>(<span class="str">"{id}"</span>)]
+    <span class="kw">public async</span> <span class="type">Task</span>&lt;<span class="type">IActionResult</span>&gt; <span class="method">GetById</span>(<span class="type">int</span> id) {
+        <span class="kw">var</span> p = <span class="kw">await</span> _db.Products.<span class="method">FindAsync</span>(id);
+        <span class="kw">return</span> p == <span class="kw">null</span> ? <span class="method">NotFound</span>() : <span class="method">Ok</span>(p);
+    }
+
+    [<span class="type">HttpPost</span>]
+    <span class="kw">public async</span> <span class="type">Task</span>&lt;<span class="type">IActionResult</span>&gt; <span class="method">Create</span>(<span class="type">Product</span> p) {
+        _db.Products.<span class="method">Add</span>(p);
+        <span class="kw">await</span> _db.<span class="method">SaveChangesAsync</span>();
+        <span class="kw">return</span> <span class="method">CreatedAtAction</span>(<span class="kw">nameof</span>(<span class="method">GetById</span>), <span class="kw">new</span> { id = p.Id }, p);
+    }
+
+    [<span class="type">HttpPut</span>(<span class="str">"{id}"</span>)]
+    <span class="kw">public async</span> <span class="type">Task</span>&lt;<span class="type">IActionResult</span>&gt; <span class="method">Update</span>(<span class="type">int</span> id, <span class="type">Product</span> p) {
+        <span class="kw">if</span> (id != p.Id) <span class="kw">return</span> <span class="method">BadRequest</span>();
+        _db.Entry(p).State = <span class="type">EntityState</span>.Modified;
+        <span class="kw">await</span> _db.<span class="method">SaveChangesAsync</span>();
+        <span class="kw">return</span> <span class="method">NoContent</span>();
+    }
+
+    [<span class="type">HttpDelete</span>(<span class="str">"{id}"</span>)]
+    <span class="kw">public async</span> <span class="type">Task</span>&lt;<span class="type">IActionResult</span>&gt; <span class="method">Delete</span>(<span class="type">int</span> id) {
+        <span class="kw">var</span> p = <span class="kw">await</span> _db.Products.<span class="method">FindAsync</span>(id);
+        <span class="kw">if</span> (p == <span class="kw">null</span>) <span class="kw">return</span> <span class="method">NotFound</span>();
+        _db.Products.<span class="method">Remove</span>(p);
+        <span class="kw">await</span> _db.<span class="method">SaveChangesAsync</span>();
+        <span class="kw">return</span> <span class="method">NoContent</span>();
+    }
+}</div>
+    </div></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">21</span>
+      <span class="q-text">Write a LINQ query to get top 3 customers by total spend</span>
+      <span class="q-level level-mid">MID</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <div class="code-block"><span class="kw">var</span> top3 = _db.Orders
+    .<span class="method">GroupBy</span>(o => o.CustomerId)
+    .<span class="method">Select</span>(g => <span class="kw">new</span> {
+        CustomerId = g.Key,
+        CustomerName = g.<span class="method">First</span>().Customer.Name,
+        TotalSpend = g.<span class="method">Sum</span>(o => o.Total)
+    })
+    .<span class="method">OrderByDescending</span>(x => x.TotalSpend)
+    .<span class="method">Take</span>(<span class="num">3</span>)
+    .<span class="method">ToList</span>();
+
+<span class="cm">// This generates a single efficient SQL query:</span>
+<span class="cm">// SELECT TOP 3 CustomerId, SUM(Total) AS TotalSpend</span>
+<span class="cm">// FROM Orders GROUP BY CustomerId ORDER BY TotalSpend DESC</span></div>
+      <div class="tip-box"><strong>Bonus point:</strong> Mention that EF Core translates this entire LINQ chain to one SQL query — no N+1 issue here.</div>
+    </div></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">22</span>
+      <span class="q-text">How do you explain your project end-to-end in an interview?</span>
+      <span class="q-level level-mid">MID</span>
+      <span class="q-chevron">⌄</span>
+    </div>
+    <div class="q-answer"><div class="q-answer-inner">
+      <span class="answer-label">// HOW TO ANSWER</span>
+      <p class="answer-text">Use this <strong>STAR-Tech framework</strong> to structure your explanation:</p>
+      <p class="answer-text"><strong>1. What it does</strong> (2 sentences): "It's a [type] application that [main purpose] for [users]."<br>
+      <strong>2. Tech stack</strong>: "We used ASP.NET Core Web API, EF Core with SQL Server, and [frontend/clients]."<br>
+      <strong>3. Architecture</strong>: "Layered architecture — Controllers → Service layer → Repository → DbContext. JWT for auth."<br>
+      <strong>4. Your role</strong>: "I built [specific features] — e.g., the authentication module, the order processing API."<br>
+      <strong>5. A challenge</strong>: Pick one technical challenge and explain how you solved it. This is the most memorable part.</p>
+      <div class="tip-box"><strong>Golden rule:</strong> Justify your decisions. "We chose Scoped lifetime for DbContext because it maps naturally to an HTTP request and prevents thread-safety issues." This shows maturity.</div>
+    </div></div>
+  </div>
+
+</div>
+<!-- end section-all -->
+
+<!-- Individual sections (hidden by default, shown via nav) -->
+<div id="section-core" class="section"></div>
+<div id="section-aspnet" class="section"></div>
+<div id="section-ef" class="section"></div>
+<div id="section-sql" class="section"></div>
+<div id="section-auth" class="section"></div>
+<div id="section-coding" class="section"></div>
+
+</div>
+
+<div class="footer">
+  © 2026 <span>themindstationHQ</span> · Sunaina Shakya · All rights reserved · Click any card to expand
+</div>
+
+<script>
+  function toggle(card) {
+    card.classList.toggle('open');
+  }
+
+  function attachToggle(card) {
+    card.querySelector('.q-header').addEventListener('click', function() {
+      toggle(card);
+    });
+  }
+
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+    if (id === 'all') {
+      document.getElementById('section-all').classList.add('active');
+      document.querySelectorAll('.nav-btn')[0].classList.add('active');
+    } else {
+      const cards = {
+        core: [0,1,2,3],
+        aspnet: [4,5,6,7],
+        ef: [8,9,10,11],
+        sql: [12,13,14,15],
+        auth: [16,17,18],
+        coding: [19,20,21]
+      };
+      const allCards = document.querySelectorAll('#section-all .q-card');
+      const target = document.getElementById('section-' + id);
+      target.innerHTML = '';
+      cards[id].forEach(i => {
+        const clone = allCards[i].cloneNode(true);
+        clone.classList.remove('open');
+        attachToggle(clone);
+        target.appendChild(clone);
+      });
+
+      document.getElementById('section-' + id).classList.add('active');
+
+      const btns = document.querySelectorAll('.nav-btn');
+      const map = {core:1, aspnet:2, ef:3, sql:4, auth:5, coding:6};
+      btns[map[id]].classList.add('active');
+    }
+  }
+
+  // Attach toggle to all cards in the "all" section on load
+  document.querySelectorAll('#section-all .q-card').forEach(card => {
+    card.removeAttribute('onclick');
+    attachToggle(card);
+  });
+</script>
+</body>
+</html>
